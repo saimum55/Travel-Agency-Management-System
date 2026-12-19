@@ -1,0 +1,27 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build and Run TAMS",
+            "type": "shell",
+            "command": "g++ -std=c++17 -Iinclude src/*.cpp -o tams.exe && ./tams.exe",
+            "command": "(curl -s http://127.0.0.1:8080/health >/dev/null || (/c/Ai_app_build/llama.cpp/build/bin/Release/llama-server.exe -m /c/Ai_app_build/models/qwen2.5-0.5b-instruct-q4_k_m.gguf --port 8080 >/dev/null 2>&1 & sleep 2)) && g++ -std=c++17 -Iinclude src/*.cpp -o tams.exe -lwinhttp && ./tams.exe",
+            "options": {
+                "shell": {
+                    "executable": "C:\\Program Files\\Git\\bin\\bash.exe",
+                    "args": ["-c"]
+                }
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared",
+                "focus": true
+            },
+            "problemMatcher": ["$gcc"]
+        }
+    ]
+}
